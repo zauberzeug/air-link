@@ -20,10 +20,10 @@ jobs:
             python-version: "3.11"
           - name: mypy
             command: mypy air_link
-            python-version: "3.10"
-          - name: pytest on Python 3.10
+            python-version: "3.11"
+          - name: pytest on Python 3.11
             command: pytest
-            python-version: "3.10"
+            python-version: "3.11"
           - name: pytest on Python 3.14
             command: pytest
             python-version: "3.14"

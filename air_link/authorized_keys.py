@@ -1,7 +1,7 @@
 from pathlib import Path
+from typing import Self
 
 from nicegui import ui
-from typing_extensions import Self
 
 
 class AuthorizedKeysDialog(ui.dialog):
@@ -31,7 +31,7 @@ class AuthorizedKeysDialog(ui.dialog):
                     words = key.value.split()
                     assert len(words) == 3
                     table.add_rows({'name': words[2], 'type': words[0], 'key': words[1]})
-                    key.value = None
+                    key.value = ''
                     save_keys()
 
                 def remove_key():

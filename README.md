@@ -124,7 +124,7 @@ The last bit tells SSH with which user you want to log into the edge device
 
 ### Design Decisions
 
-- Assume an edge device with a Linux-based OS and Python >=3.10.
+- Assume an edge device with a Linux-based OS and Python >=3.11.
 - Run side-by-side with user apps, because deploying/breaking a user app should not affect remote access.
 - Provide SSH access to the edge device through the websocket tunnel from NiceGUI On Air.
 

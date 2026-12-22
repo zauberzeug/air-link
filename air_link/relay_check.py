@@ -4,7 +4,7 @@ import asyncio
 import logging
 from typing import Literal
 
-import httpx
+import httpx2
 from nicegui import app, core
 
 CHECK_INTERVAL = 60.0  # seconds between checks
@@ -36,13 +36,13 @@ def setup() -> None:
         if core.air.remote_url is None:
             return 'not_served'  # the client connected, but the relay never announced the device URL
         try:
-            async with httpx.AsyncClient() as client:
+            async with httpx2.AsyncClient() as client:
                 # NOTE: probing "/status" rather than "/" keeps the relay from rendering the whole
                 # main page in-process, which would block the event loop on Docker and disk calls
                 response = await client.get(core.air.remote_url.rstrip('/') + '/status', timeout=15)
-        except (httpx.ConnectError, httpx.ConnectTimeout, httpx.ProxyError):
+        except (httpx2.ConnectError, httpx2.ConnectTimeout, httpx2.ProxyError):
             return 'unreachable'  # we never talked to the relay, so reconnecting would not help
-        except httpx.HTTPError:
+        except httpx2.HTTPError:
             # the relay accepted the connection but did not answer for us (e.g. a read timeout
             # while the forwarding socket is dead), which is exactly the situation to reconnect in
             return 'not_served'
