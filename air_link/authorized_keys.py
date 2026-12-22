@@ -30,12 +30,12 @@ class AuthorizedKeysDialog(ui.dialog):
                 def add_key():
                     words = key.value.split()
                     assert len(words) == 3
-                    table.add_rows({'name': words[2], 'type': words[0], 'key': words[1]})
+                    table.add_row({'name': words[2], 'type': words[0], 'key': words[1]})
                     key.value = ''
                     save_keys()
 
                 def remove_key():
-                    table.remove_rows(*table.selected)
+                    table.remove_rows(table.selected)
                     save_keys()
 
                 key = ui.input('New key').props('outlined').on('keydown.enter', add_key).classes('flex-grow')
