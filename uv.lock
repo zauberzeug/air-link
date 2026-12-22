@@ -231,7 +231,7 @@ wheels = [
 
 [[package]]
 name = "air-link"
-version = "0.6.0"
+version = "0.7.0"
 source = { editable = "." }
 dependencies = [
     { name = "aiohttp" },
