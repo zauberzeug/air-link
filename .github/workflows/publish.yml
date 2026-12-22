@@ -9,9 +9,11 @@ on:
 jobs:
   pypi:
     runs-on: ubuntu-latest
+    environment: pypi # must match the Trusted Publisher on PyPI
 
     permissions:
       contents: write # create the release entry and push the version bump back to main
+      id-token: write # publish to PyPI via Trusted Publishing
 
     steps:
       - name: Checkout
@@ -33,8 +35,6 @@ jobs:
 
       - name: Publish PyPI package
         run: uv publish
-        env:
-          UV_PUBLISH_TOKEN: ${{ secrets.LIVESYNC_PYPI_API_TOKEN }}
 
       - name: Create GitHub release entry
         uses: softprops/action-gh-release@v3
